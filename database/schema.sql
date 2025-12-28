@@ -26,5 +26,4 @@ CREATE TABLE `reservations` (
 );
 
 ALTER TABLE `reservations` ADD FOREIGN KEY (`user_id`) REFERENCES `users` (`id`);
-
 ALTER TABLE `reservations` ADD FOREIGN KEY (`ski_id`) REFERENCES `ski_equipment` (`id`);
