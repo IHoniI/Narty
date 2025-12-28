@@ -1,0 +1,36 @@
+Enum reservation_status {
+  reserved
+  picked_up
+  returned
+  cancelled
+}
+
+Table users {
+  id int [pk, increment]
+  email varchar [not null, unique]
+  password_hash varchar [not null]
+  role varchar [not null]
+  created_at datetime
+}
+
+Table ski_equipment {
+  id int [pk, increment]
+  type varchar [not null]
+  model varchar [not null]
+  size varchar [not null]
+  is_active bool [not null]
+  created_at datetime
+}
+
+Table reservations {
+  id int [pk, increment]
+  user_id int [not null]
+  ski_id int [not null]
+  start_date datetime [not null]
+  end_date datetime [not null]
+  status reservation_status [not null]
+  created_at datetime
+}
+
+Ref: reservations.user_id > users.id
+Ref: reservations.ski_id > ski_equipment.id
