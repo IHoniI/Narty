@@ -4,6 +4,7 @@ jak działa cookie
 gdzie trzymana jest sesja
 */
 
+require('dotenv').config();
 const session = require('express-session');
 
 const sessionConfig = session({
