@@ -43,22 +43,29 @@ router.post('/register', async (req, res) => {
     const {email, password} = req.body;
 
     if(!email || !password){
-       return res.status(400).json({error: 'Email i hasło wymagane'})
+        return res.status(400).json({error: 'Email i hasło wymagane'});
     }
 
     try{
-        // 2. Pobranie użytkownika z bazy
         const [rows] = await pool.query('SELECT * FROM users WHERE email = ?', [email]);
 
         if (rows.length !== 0) {
-            return res.status(401).json({ error: 'Nie można zarejestrować' });
+            return res.status(409).json({ error: 'Użytkownik już istnieje' });
         }
 
         const hashed_password = await bcrypt.hash(password, 10);
-        
-        await pool.query(
-        'INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)', 
-        [email, hashed_password, "user"]);
+
+        // Wstawienie użytkownika do bazy
+        const [result] = await pool.query(
+          'INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)', 
+          [email, hashed_password, "user"]
+        );
+
+        // Sesja od razu po rejestracji, użytkownik nie musi się logować
+        req.session.user = {
+            id: result.insertId,
+            role: "user"
+        };
 
         res.json({status: "success"});
 
@@ -66,7 +73,6 @@ router.post('/register', async (req, res) => {
         console.error(err);
         res.status(500).json({ error: 'Błąd serwera' });
     }
-
-})
+});
 
 module.exports = router;
