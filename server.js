@@ -1,12 +1,18 @@
 const express = require('express');
 const sessionConfig = require('./config/session');
-
+const path = require('path');
 
 const app = express();
 
 // middleware globalne
 app.use(express.json());
 app.use(sessionConfig);
+
+app.use(express.static(path.join(__dirname, 'public'))); // serwuje public/
+
+const authRoutes = require('./routes/auth.routes');
+app.use('/auth', authRoutes); 
+
 
 // testowy endpoint sprawdza sesje
 app.get('/test-session', (req, res) => {
