@@ -57,8 +57,8 @@ router.post('/register', async (req, res) => {
 
         // Wstawienie użytkownika do bazy
         const [result] = await pool.query(
-          'INSERT INTO users (email, password_hash, role) VALUES (?, ?, ?)', 
-          [email, hashed_password, "user"]
+          'INSERT INTO users (email, password_hash, role, created_at) VALUES (?, ?, ?, ?)', 
+          [email, hashed_password, "user", new Date()]
         );
 
         // Sesja od razu po rejestracji, użytkownik nie musi się logować
