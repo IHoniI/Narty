@@ -18,6 +18,9 @@ app.use('/auth', authRoutes);
 const reservationsRoutes = require('./routes/reservations.routes');
 app.use('/reservations', reservationsRoutes);
 
+// wyświetlanie
+const skiRoutes = require('./routes/ski.routes');
+app.use('/ski_equipment', skiRoutes);
 
 // testowy endpoint sprawdza sesje
 app.get('/test-session', (req, res) => {

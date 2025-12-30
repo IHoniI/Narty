@@ -1,0 +1,61 @@
+const express = require('express');
+const router = express.Router();
+const pool = require('../config/db');
+
+router.get('/', async (req, res) => {
+
+    const {start_date, end_date, type, model, size} = req.query;
+
+    try{
+        const params = [];
+
+        let sql =
+            `SELECT s.id, s.type, s.model, s.size, s.is_active
+            FROM ski_equipment s
+            WHERE s.is_active = true`;
+
+        if ((start_date && !end_date) || (!start_date && end_date)) {
+            return res.status(400).json({ error: 'Podaj oba parametry daty' });
+        }
+
+        if (start_date && end_date){
+            sql += ` AND s.id NOT IN (
+            SELECT r.ski_id
+            FROM reservations r
+            WHERE r.status != 'cancelled'
+            AND NOT (
+                r.end_date < ?
+                OR r.start_date > ?
+                )
+            )`
+            params.push(start_date, end_date)
+        }
+
+        if (type) {
+            sql += ' AND s.type = ?';
+            params.push(type);
+        }
+
+        if (model) {
+            sql += ' AND s.model = ?';
+            params.push(model);
+        }
+
+        if (size) {
+            sql += ' AND s.size = ?';
+            params.push(size);
+        }
+
+        sql += ' ORDER BY s.type'
+
+        const [rows] = await pool.query(sql, params);
+
+        return res.json(rows)
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: 'Błąd serwera'});
+    }
+});
+
+module.exports = router;
