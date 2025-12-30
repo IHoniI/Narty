@@ -10,8 +10,13 @@ app.use(sessionConfig);
 
 app.use(express.static(path.join(__dirname, 'public'))); // serwuje public/
 
+// logowanie i rejestorwanie
 const authRoutes = require('./routes/auth.routes');
 app.use('/auth', authRoutes); 
+
+// rezerwacje
+const reservationsRoutes = require('./routes/reservations.routes');
+app.use('/reservations', reservationsRoutes);
 
 
 // testowy endpoint sprawdza sesje
