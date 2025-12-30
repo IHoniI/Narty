@@ -18,7 +18,7 @@ app.use('/auth', authRoutes);
 const reservationsRoutes = require('./routes/reservations.routes');
 app.use('/reservations', reservationsRoutes);
 
-// wyświetlanie
+// wyświetlanie dostępnych nart
 const skiRoutes = require('./routes/ski.routes');
 app.use('/ski_equipment', skiRoutes);
 
