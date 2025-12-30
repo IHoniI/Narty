@@ -1,6 +1,8 @@
 const express = require('express');
 const router = express.Router();
 const pool = require('../config/db');
+const adminMiddleware = require('../middleware/admin.middleware');
+
 
 router.get('/', async (req, res) => {
 
@@ -55,6 +57,26 @@ router.get('/', async (req, res) => {
     } catch (err) {
         console.error(err);
         res.status(500).json({ error: 'Błąd serwera'});
+    }
+});
+
+router.post("/", adminMiddleware, async (req, res) =>{
+    const {type, model, size, is_active} = req.body;
+    
+    if (!type || !model || !size || typeof is_active !== 'boolean'){
+        return res.status(400).json({error: "Brakuje części danych"});
+    }
+
+    try{
+        await pool.query(
+            `INSERT INTO ski_equipment (type, model, size, is_active, created_at)
+            VALUES (?, ?, ?, ?, ?)`,[type, model, size, is_active, new Date()]
+        );
+
+        res.json({status: 'success'})
+    }catch (err){
+        console.error(err);
+        res.status(500).json({ error: 'Błąd serwera' });
     }
 });
 
