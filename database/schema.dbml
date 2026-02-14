@@ -18,6 +18,8 @@ Table ski_equipment {
   type varchar [not null]
   model varchar [not null]
   size varchar [not null]
+  price_per_day decimal(10,2) [not null]
+  image_url varchar [not null]
   is_active bool [not null]
   created_at datetime
 }
@@ -29,6 +31,7 @@ Table reservations {
   start_date datetime [not null]
   end_date datetime [not null]
   status reservation_status [not null]
+  total_price decimal(10,2)
   created_at datetime
 }
 
