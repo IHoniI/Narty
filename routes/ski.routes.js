@@ -12,7 +12,7 @@ router.get('/', async (req, res) => {
         const params = [];
 
         let sql =
-            `SELECT s.id, s.type, s.model, s.size, s.is_active
+            `SELECT s.id, s.type, s.model, s.size, s.price_per_day, s.image_url, s.is_active
             FROM ski_equipment s
             WHERE s.is_active = true`;
 

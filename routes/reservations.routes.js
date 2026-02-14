@@ -11,7 +11,7 @@ router.get('/', authMiddleware, async (req, res) =>{
 
         // pytanie bazy
         const [rows] = await pool.query(
-            `SELECT r.id, r.start_date, r.end_date, r.status, 
+            `SELECT r.id, r.start_date, r.end_date, r.status, r.total_price,
             s.type, s.model, s.size
             FROM reservations r
             JOIN ski_equipment s ON r.ski_id = s.id
