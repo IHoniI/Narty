@@ -1,29 +1,24 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>SKIRENTALS</title>
+    <title>SKIRENTALS - Wypożyczalnia</title>
     <link rel="stylesheet" href="stylesM.css">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
-        <div class = "logo">
-            <img src="images/logo.png"></img>
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo">
             <h1>SKIRENTALS</h1>
-            
         </div>
-        <nav class = "navbar">
-
-            <!-- Ukryty checkbox sterujący -->
+        <nav class="navbar">
             <input type="checkbox" id="menu-toggle" class="menu-checkbox">
-
-            <!-- Ikona hamburgera -->
             <label for="menu-toggle" class="menu-icon">&#9776;</label>
-
-            <ul class = "nav-links">
+            <ul class="nav-links">
                 <li><a href="index.html">O nas</a></li>
-                <li><a href="rent.html" class= 'active'>Wypożycz</a></li>
+                <li><a href="rent.html" class="active">Wypożycz</a></li>
                 <li><a href="reservations.html">Moje rezerwacje</a></li>
                 <li><a href="kontakt.html">Kontakt</a></li>
                 <li><a href="login.html">Zaloguj</a></li>
@@ -37,7 +32,7 @@
                 <div class="filter-card">
                     <div class="filter-header">
                         <h3>Filtry</h3>
-                        <button class="btn-reset">Resetuj</button>
+                        <button class="btn-reset" onclick="window.location.reload()">Resetuj</button>
                     </div>
 
                     <div class="filter-group">
@@ -51,42 +46,43 @@
                     </div>
 
                     <div class="filter-group">
-                        <label>Cena za dzień ($)</label>
-                        <input type="range" class="range-slider" min="20" max="150">
+                        <label for="priceRange">Cena do: <span id="priceValue">150</span> zł/dzień</label>
+                        <input type="range" id="priceRange" class="range-slider" min="20" max="300" value="150">
                     </div>
 
                     <div class="filter-group">
-                        <label>Marka</label>
-                        <div class="checkbox-group">
-                            <label><input type="checkbox" checked> Nordica</label>
-                            <label><input type="checkbox"> Rossignol</label>
-                            <label><input type="checkbox"> Burton</label>
+                        <label>Termin dostępności</label>
+                        <div class="date-range-container">
+                            <div class="date-input-wrapper">
+                                <span class="date-label">Od:</span>
+                                <input type="date" id="startDate" class="date-picker">
+                            </div>
+                            <div class="date-input-wrapper">
+                                <span class="date-label">Do:</span>
+                                <input type="date" id="endDate" class="date-picker">
+                            </div>
                         </div>
+                        <p id="dateError" style="color: #ff4d4d; display: none; font-size: 0.75rem; margin-top: 5px;">
+                            Data końcowa musi być późniejsza!
+                        </p>
                     </div>
                 </div>
             </aside>
 
             <section class="content">
                 <div class="content-header">
-                    <h2>Kolekcja <span class="accent-text italic">All-Mountain</span></h2>
-                    <div class="sort-box">
-                        <span>Sortuj:</span>
-                        <select>
-                            <option>Polecane</option>
-                            <option>Cena: rosnąco</option>
-                        </select>
-                    </div>
+                    <h2>Dostępny <span class="accent-text">Sprzęt</span></h2>
                 </div>
 
                 <div class="equipment-grid" id="equipmentGrid">
-                    
+                    <p>Ładowanie sprzętu...</p>
                 </div>
             </section>
         </div>
     </main>
 
     <footer>
-        <p>&copy; <span id="year"></span> Designed by: Honoriusz Morawiec</p>
+        <p>&copy; 2024 Designed by: Honoriusz Morawiec</p>
     </footer>
 
     <script src="rent.js"></script>

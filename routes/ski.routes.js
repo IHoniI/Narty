@@ -6,7 +6,7 @@ const adminMiddleware = require('../middleware/admin.middleware');
 
 router.get('/', async (req, res) => {
 
-    const {start_date, end_date, type, model, size} = req.query;
+    const {start_date, end_date, type, model, size, max_price} = req.query;
 
     try{
         const params = [];
@@ -31,6 +31,11 @@ router.get('/', async (req, res) => {
                 )
             )`
             params.push(start_date, end_date)
+        }
+
+        if (max_price) {
+            sql += ' AND s.price_per_day <= ?';
+            params.push(Number(max_price));
         }
 
         if (type) {
@@ -61,7 +66,7 @@ router.get('/', async (req, res) => {
 });
 
 router.post("/", adminMiddleware, async (req, res) =>{
-    const {type, model, size, is_active} = req.body;
+    const {type, model, size, price_per_day, image_url, is_active } = req.body;
     
     if (!type || !model || !size || typeof is_active !== 'boolean'){
         return res.status(400).json({error: "Brakuje części danych"});
@@ -69,8 +74,8 @@ router.post("/", adminMiddleware, async (req, res) =>{
 
     try{
         await pool.query(
-            `INSERT INTO ski_equipment (type, model, size, is_active, created_at)
-            VALUES (?, ?, ?, ?, ?)`,[type, model, size, is_active, new Date()]
+            `INSERT INTO ski_equipment (type, model, size, price_per_day, image_url, is_active, created_at)
+            VALUES (?, ?, ?, ?, ?)`,[type, model, size, price_per_day, image_url, is_active, new Date()]
         );
 
         res.json({status: 'success'})
