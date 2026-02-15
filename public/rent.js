@@ -79,10 +79,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     <div class="card-title-row">
                         <div>
                             <h3>${item.model}</h3>
-                            <p class="brand-info">${item.brand || 'Marka'} • ${item.type}</p>
                         </div>
                         <div class="price-tag">
-                            <span class="amount">${item.price_per_day} zł</span>
+                            <span class="amount">${item.price_per_day}zł</span>
                             <span class="unit">za dzień</span>
                         </div>
                     </div>
