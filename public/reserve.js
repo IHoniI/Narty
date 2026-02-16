@@ -109,7 +109,34 @@ function setupDateProtection() {
 
         if (!validateDates()) return;
 
-        console.log("Wysyłanie rezerwacji dla sprzętu...");
+        const params = new URLSearchParams(window.location.search);
+        const ski_id = params.get('id');
+
+        const start_date = document.getElementById('startDate').value;
+        const end_date = document.getElementById('endDate').value;
+
+        if (!ski_id || !start_date || !end_date) {
+            alert("Uzupełnij wszystkie dane!");
+            return;
+        }
+
+        try {
+            const response = await fetch('/reservations', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ski_id, start_date, end_date})
+            });
+
+            const data = await response.json();
+
+            if(response.ok) {
+                alert('Wypożyczono Sprzęt!');
+            }
+        } catch (err) {
+            alert('Błąd wypożyczenia, spróbuj ponownie')
+        }
     });
 }
 
