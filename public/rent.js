@@ -143,8 +143,8 @@ document.addEventListener('DOMContentLoaded', () => {
 function goToReservation(skiId) {
     const start = document.getElementById('startDate').value;
     const end = document.getElementById('endDate').value;
-    
-    let url = `reservation.html?ski_id=${skiId}`;
+
+    let url = `reserve.html?id=${skiId}`;
     if (start && end) url += `&start=${start}&end=${end}`;
     
     window.location.href = url;

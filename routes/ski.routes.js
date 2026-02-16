@@ -6,7 +6,7 @@ const adminMiddleware = require('../middleware/admin.middleware');
 
 router.get('/', async (req, res) => {
 
-    const {start_date, end_date, type, model, size, max_price} = req.query;
+    const {id, start_date, end_date, type, model, size, max_price} = req.query;
 
     try{
         const params = [];
@@ -33,24 +33,30 @@ router.get('/', async (req, res) => {
             params.push(start_date, end_date)
         }
 
-        if (max_price) {
-            sql += ' AND s.price_per_day <= ?';
-            params.push(Number(max_price));
-        }
+        if (id) {
+            sql += ' AND s.id = ?';
+            params.push(Number(id));
+        } else {
 
-        if (type) {
-            sql += ' AND s.type = ?';
-            params.push(type);
-        }
+            if (max_price) {
+                sql += ' AND s.price_per_day <= ?';
+                params.push(Number(max_price));
+            }
 
-        if (model) {
-            sql += ' AND s.model = ?';
-            params.push(model);
-        }
+            if (type) {
+                sql += ' AND s.type = ?';
+                params.push(type);
+            }
 
-        if (size) {
-            sql += ' AND s.size = ?';
-            params.push(size);
+            if (model) {
+                sql += ' AND s.model = ?';
+                params.push(model);
+            }
+
+            if (size) {
+                sql += ' AND s.size = ?';
+                params.push(size);
+            }
         }
 
         sql += ' ORDER BY s.type'
