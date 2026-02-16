@@ -19,6 +19,7 @@ loginForm.addEventListener('submit', async function(event) {
             // logowanie udane
             alert(`Zalogowano jako: ${email}`);
             console.log('Sesja ustawiona, user:', data);
+            window.location.href = '/rent.html';
         } else {
             // logowanie nieudane
             alert(data.error);

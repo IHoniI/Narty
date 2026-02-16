@@ -1,12 +1,22 @@
 const express = require('express');
 const sessionConfig = require('./config/session');
 const path = require('path');
+const pageAuth = require('./middleware/pageAuth.middleware');
 
 const app = express();
 
 // middleware globalne
 app.use(express.json());
 app.use(sessionConfig);
+
+// --- CHRONIONE STRONY HTML ---
+app.get('/rent.html', pageAuth, (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'rent.html'));
+});
+
+app.get('/reservations.html', pageAuth, (req, res) => {
+    res.sendFile(path.join(__dirname, 'public', 'reservations.html'));
+});
 
 app.use(express.static(path.join(__dirname, 'public'))); // serwuje public/
 
