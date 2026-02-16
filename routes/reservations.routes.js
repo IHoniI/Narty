@@ -24,4 +24,79 @@ router.get('/', authMiddleware, async (req, res) =>{
         res.status(500).json({ error: 'Błąd serwera'});
     }
 });
+
+router.post('/', authMiddleware, async (req, res) =>{
+        const userID = req.session.user.id;
+        const { ski_id, start_date, end_date } = req.body;
+        
+         if (!ski_id || !start_date || !end_date) {
+            return res.status(400).json({ error: 'Brakuje danych' });
+        }
+
+        const start = new Date(start_date);
+        const end = new Date(end_date);
+
+        if (end <= start) {
+            return res.status(400).json({ error: 'Nieprawidłowy zakres dat' });
+        }
+
+        const connection = await pool.getConnection();
+    try{
+        // Start transakcji
+        await connection.beginTransaction();
+
+        const [skiRows] = await connection.query(
+            `SELECT price_per_day
+            FROM ski_equipment
+            WHERE id = ? AND is_active = true`, [ski_id]
+        );
+
+        if (skiRows.length === 0) {
+            throw new Error('Sprzęt niedostępny')
+        }
+
+        const pricePerDay = skiRows[0].price_per_day;
+
+        const [conflicts] = await connection.query(
+            `SELECT id FROM reservations
+            WHERE ski_id = ? AND status != 'cancelled'
+            AND NOT(
+                end_date < ?
+                OR start_date > ?
+            )`, [ski_id, start, end]
+        );
+
+        if (conflicts.length > 0) {
+        throw new Error('Sprzęt jest już zarezerwowany w tym terminie');
+        }
+
+        // liczenie ceny
+        const MS_PER_DAY = 1000 * 60 * 60 * 24;
+        const days = Math.ceil((end - start) / MS_PER_DAY);
+
+        const totalPrice = days * pricePerDay;
+
+        const [result] = await connection.query(
+            `INSERT INTO reservations 
+            (user_id, ski_id, start_date, end_date, status, total_price, created_at)
+            VALUES(?, ?, ?, ?, 'reserved', ?, ?)`, [userID, ski_id, start, end, totalPrice, new Date()]
+        );
+
+        await connection.commit();
+    
+        res.json({
+            status: 'success',
+            reservation_id: result.insertId,
+            total_price: totalPrice
+        });
+
+    } catch (err) {
+         await connection.rollback();
+        console.error(err);
+        res.status(400).json({ error: err.message });
+    } finally {
+        connection.release();
+    }
+});
+
 module.exports = router;
