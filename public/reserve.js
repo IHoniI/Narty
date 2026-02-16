@@ -133,7 +133,12 @@ function setupDateProtection() {
 
             if(response.ok) {
                 alert('Wypożyczono Sprzęt!');
+            } else {
+                const errorMsg = data.error || 'Wystąpił nieoczekiwany błąd';
+                alert(errorMsg);
             }
+
+
         } catch (err) {
             alert('Błąd wypożyczenia, spróbuj ponownie')
         }
