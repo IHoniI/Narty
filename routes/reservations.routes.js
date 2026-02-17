@@ -128,4 +128,32 @@ router.patch('/:id', authMiddleware, async (req, res) => {
     }
 })
 
+router.delete('/:id', authMiddleware, async (req, res) => {
+    const id = parseInt(req.params.id);
+
+    if (isNaN(id)) {
+        return res.status(400).json({ error: 'Nieprawidłowe ID' });
+    }
+    
+    const userID = req.session.user.id;
+    
+    try{
+        const [result] = await pool.query(
+            `DELETE FROM reservations
+            WHERE id = ? AND user_id = ? AND status = 'cancelled'
+            `, [id, userID]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({error: 'Nie można usunąć podanej rezerwacji'})
+        }
+
+       res.json({ status: 'success', message: 'Rezerwacja została usunięta.' });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: err.message });
+    }
+})
+
 module.exports = router;
