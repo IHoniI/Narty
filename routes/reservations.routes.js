@@ -99,4 +99,33 @@ router.post('/', authMiddleware, async (req, res) =>{
     }
 });
 
+router.patch('/:id', authMiddleware, async (req, res) => {
+    const id = parseInt(req.params.id);
+
+    if (isNaN(id)) {
+        return res.status(400).json({ error: 'Nieprawidłowe ID' });
+    }
+    
+    const userID = req.session.user.id;
+    
+    try{
+        const [result] = await pool.query(
+            `UPDATE reservations
+            SET status = 'cancelled'
+            WHERE id = ? AND user_id = ? AND status != 'cancelled'
+            `, [id, userID]
+        );
+
+        if (result.affectedRows === 0) {
+            return res.status(404).json({error: 'Nie znaleziono podanej rezerwacji lub jest już anulowana'})
+        }
+
+       res.json({ status: 'success', message: 'Rezerwacja została anulowana.' });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({ error: err.message });
+    }
+})
+
 module.exports = router;
