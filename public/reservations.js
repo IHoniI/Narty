@@ -40,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const tagStyle = isCancelled ? 'background: #94a3b8;' : ''; // Szary dla anulowanych
             
             const actionButton = isCancelled 
-                ? `<button class="btn-rent" style="background: var(--text-muted); cursor: not-allowed;" disabled>
+                ? `<button class="btn-rent" style="background: var(--text-muted);" onclick="deleteReservation(${item.id})">
                     Rezerwacja anulowana
                 </button>`
                 : `<button class="btn-rent" style="background: #e11d48;" onclick="cancelReservation(${item.id})">
@@ -116,6 +116,28 @@ async function cancelReservation(id){
             alert(err.error);
         }
     } catch (err) {
+        alert("Nie udało się połączyć z serwerem. Spróbuj później.");
         console.error("Błąd podczas anulowania:", err);
+    }
+}
+
+async function deleteReservation(id){
+    if (!confirm('Czy napewno chcesz usunąć rezerwację z historii?')) return;
+
+    try {
+        const response = await fetch (`/reservations/${id}`, {
+            method: "DELETE"
+        });
+
+        if (response.ok) {
+            // Jeśli usunięto odświerz stronę
+            window.location.reload()
+        } else {
+            const err = await response.json();
+            alert(err.error);
+        }
+    } catch (err) {
+        alert("Nie udało się połączyć z serwerem. Spróbuj później.");
+        console.error("Wystąpił błąd podczas usuwania:", err);
     }
 }
