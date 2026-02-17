@@ -2,6 +2,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // 1. Rejestracja elementów DOM
     const grid = document.getElementById('reservationsList');
     const chips = document.querySelectorAll('.chip');
+    const totalSpent = document.getElementById('totalSpent')
+
+    let currentFilter = 'all'
 
     /* POBIERANIE DANYCH Z BACKENDU */
     async function loadReservations() {
@@ -11,9 +14,13 @@ document.addEventListener('DOMContentLoaded', () => {
             // Zapytanie do API
             const res = await fetch('/reservations');
             if (!res.ok) throw new Error('Błąd serwera');
+
+            const allItems = await res.json();
             
-            const data = await res.json();
-            renderReservations(data);
+            // Filtrowanie po typie rezerwacji
+            const dataToRender = getFilteredData(allItems, currentFilter);
+
+            renderReservations(dataToRender);
 
         } catch (err) {
             console.error("Błąd ładowania:", err);
@@ -30,9 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        let total = 0;
+
         items.forEach(item => {
             const article = document.createElement('article');
             article.className = 'product-card';
+
+            total += Number(item.total_price)
 
             const isCancelled = item.status === 'cancelled';
             
@@ -78,7 +89,11 @@ document.addEventListener('DOMContentLoaded', () => {
         `;
         grid.appendChild(article);
         });
+
+        totalSpent.textContent = String(total) + " zł";
+
     }
+
     // Kategorie
     chips.forEach(chip => {
         chip.addEventListener('click', () => {
@@ -86,19 +101,49 @@ document.addEventListener('DOMContentLoaded', () => {
             chip.classList.add('active');
 
             const label = chip.textContent.toLowerCase().trim();
-            const typeMap = {
-                'narty': 'ski',
-                'snowboard': 'snowboard',
-                'buty': 'boots',
-                'wszystko': null
+            
+            // Mapujemy etykiety przycisków na techniczne klucze filtrów
+            const filterMap = {
+                'wszystkie': 'all',
+                'nadchodzące': 'upcoming',
+                'historia': 'history',
+                'anulowane': 'cancelled'
             };
 
-            currentType = typeMap[label];
+            currentFilter = filterMap[label] || 'all';
             loadReservations();
         });
     });
+
+    function getFilteredData(items, filter) {
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+
+        return items.filter(item => {
+            const startDate = new Date(item.start_date);
+            const endDate = new Date(item.end_date);
+
+            switch (filter) {
+                case 'cancelled':
+                    return item.status === 'cancelled';
+                
+                case 'upcoming':
+                    // Rezerwacje przyszłe i od dzisiaj
+                    return item.status === 'reserved' && startDate >= now;
+                
+                case 'history':
+                    // Rezerwacje, które już się zakończyły
+                    return item.status === 'reserved' && endDate < now;
+                
+                case 'all':
+                default:
+                    return true;
+            }
+        });
+    }
     loadReservations();
-});
+
+})
 
 async function cancelReservation(id){
     if (!confirm('Czy napewno chcesz anulować rezerwację?')) return;
