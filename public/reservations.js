@@ -99,3 +99,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     loadReservations();
 });
+
+async function cancelReservation(id){
+    if (!confirm('Czy napewno chcesz anulować rezerwację?')) return;
+
+    try {
+        const response = await fetch (`/reservations/${id}`, {
+            method: "PATCH"
+        });
+
+        if (response.ok) {
+            // Jeśli anulowano odświerz stronę
+            window.location.reload()
+        } else {
+            const err = await response.json();
+            alert(err.error);
+        }
+    } catch (err) {
+        console.error("Błąd podczas anulowania:", err);
+    }
+}
