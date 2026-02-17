@@ -52,7 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
             
             const actionButton = isCancelled 
                 ? `<button class="btn-rent" style="background: var(--text-muted);" onclick="deleteReservation(${item.id})">
-                    Rezerwacja anulowana
+                    Usuń rezerwację z historii
                 </button>`
                 : `<button class="btn-rent" style="background: #e11d48;" onclick="cancelReservation(${item.id})">
                     Anuluj rezerwację
