@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    // 1. Rejestracja elementów DOM
+    // Rejestracja elementów DOM
     const grid = document.getElementById('equipmentGrid');
     const priceRange = document.getElementById('priceRange');
     const priceValue = document.getElementById('priceValue');

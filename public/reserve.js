@@ -4,13 +4,11 @@ async function getSkiInfo() {
     try {
         const urlParams = new URLSearchParams(window.location.search);
         
-        // Pobieramy dane sprzętu
         const res = await fetch(`/ski_equipment?${urlParams.toString()}`);
         if (!res.ok) throw new Error('Błąd serwera');
             
         const data = await res.json();
         
-        // Renderujemy, przekazując dane oraz parametry URL do wypełnienia dat
         renderReservingEQ(data[0], urlParams);
     } catch (err) {
         console.error("Błąd ładowania:", err);
@@ -24,7 +22,7 @@ function renderReservingEQ(info, urlParams) {
         return;
     }
 
-    // Pobieramy daty z URL (jeśli istnieją)
+    // Pobieranie daty z URL
     const urlStart = urlParams.get('start') || '';
     const urlEnd = urlParams.get('end') || '';
 
@@ -32,7 +30,7 @@ function renderReservingEQ(info, urlParams) {
 
     reserveForm.innerHTML = `
         <form id="reservationForm">
-            <div class="image-wrapper">
+            <div class="image-wrapper small-img">
                 <img src="${imgSrc}" alt="${info.model}" loading="lazy">
             </div>
 
@@ -79,7 +77,7 @@ function setupDateProtection() {
     const dateError = document.getElementById('dateError');
     const form = document.getElementById('reservationForm');
 
-    // 1. Blokada dat wstecznych (min = dzisiaj)
+    // Blokada dat wstecznych (min = dzisiaj)
     const today = new Date().toISOString().split('T')[0];
     startDateInput.min = today;
     endDateInput.min = today;
@@ -133,6 +131,7 @@ function setupDateProtection() {
 
             if(response.ok) {
                 alert('Wypożyczono Sprzęt!');
+                window.location.href = 'reservations.html'
             } else {
                 const errorMsg = data.error || 'Wystąpił nieoczekiwany błąd';
                 alert(errorMsg);

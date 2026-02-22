@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arctic Rentals | Katalog Sprzętu</title>
+    <link rel="stylesheet" href="rent.css">
+
+
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="material-symbols-outlined icon-box">ac_unit</span>
+                <h1>Arctic<span>Rentals</span></h1>
+            </div>
+            <div class="user-actions">
+                <div class="cart-trigger">
+                    <span class="badge">2</span>
+                </div>
+                <div class="user-avatar"></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container catalog-layout">
+        <aside class="sidebar">
+            <div class="filter-card">
+                <div class="filter-header">
+                    <h3><span class="material-symbols-outlined">filter_list</span> Filtry</h3>
+                    <button class="btn-reset">Resetuj</button>
+                </div>
+
+                <div class="filter-group">
+                    <label>Kategoria</label>
+                    <div class="chip-group">
+                        <button class="chip active">Narty</button>
+                        <button class="chip">Snowboard</button>
+                        <button class="chip">Buty</button>
+                    </div>
+                </div>
+
+                <div class="filter-group">
+                    <label>Cena za dzień ($)</label>
+                    <input type="range" class="range-slider" min="20" max="150">
+                </div>
+
+                <div class="filter-group">
+                    <label>Marka</label>
+                    <div class="checkbox-group">
+                        <label><input type="checkbox" checked> Nordica</label>
+                        <label><input type="checkbox"> Rossignol</label>
+                        <label><input type="checkbox"> Burton</label>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <section class="content">
+            <div class="content-header">
+                <h2>Kolekcja <span class="accent-text italic">All-Mountain</span></h2>
+                <div class="sort-box">
+                    <span>Sortuj:</span>
+                    <select>
+                        <option>Polecane</option>
+                        <option>Cena: rosnąco</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="equipment-grid">
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
