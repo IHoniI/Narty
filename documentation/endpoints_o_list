@@ -9,7 +9,6 @@ USER
 POST   /auth/login
 POST   /auth/register
 POST   /auth/logout
-GET    /auth/me
 
 GET    /ski_equipment
 GET    /ski_equipment?start_date=&end_date=&type=
@@ -17,11 +16,4 @@ GET    /ski_equipment?start_date=&end_date=&type=
 POST   /reservations
 GET    /reservations
 DELETE /reservations/:id
-
-ADMIN
-POST   /ski_equipment
-DELETE /ski_equipment/:id
-
-POST   /admin/reservations
-DELETE /users/:id
-DELETE /reservations/:id
+PATCH /reservations/:id

@@ -1,9 +1,3 @@
-/*
-jak długo użytkownik jest zalogowany
-jak działa cookie
-gdzie trzymana jest sesja
-*/
-
 require('dotenv').config();
 const session = require('express-session');
 
