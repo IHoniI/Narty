@@ -30,6 +30,7 @@ Zanim zaczniesz, upewnij się, że masz zainstalowane:
   PORT=xxxx
 ```
 UWAGA podane dane są przykładowe, należy wpisać własne.
+
 4. Można już uruchomić aplikację, aby to zrobić należy wpisać:
    ```bash
       npm start
