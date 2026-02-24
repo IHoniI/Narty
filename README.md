@@ -4,7 +4,6 @@ Aplikacja typu fullstack do zarządzania wypożyczalnią nart, zbudowana w oparc
 
 ## 📋 Spis treści
 * [Wymagania](#wymagania)
-* [Instalacja](#instalacja)
 * [Uruchomienie](#uruchomienie)
 
 ---
