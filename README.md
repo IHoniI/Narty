@@ -1,4 +1,4 @@
-# 🎿 Ski Rental App - System Rezerwacji Nart
+# Ski Rental App - System Rezerwacji Nart
 
 Aplikacja typu fullstack do zarządzania wypożyczalnią nart, zbudowana w oparciu o Node.js, Express oraz bazę danych MySQL.
 
@@ -21,10 +21,12 @@ Zanim zaczniesz, upewnij się, że masz zainstalowane:
 2. Po pobraniu wejdź do folderu projektu w terminalu i pobierz niezbędne biblioteki (wymienione w package.json)
    ```bash
    npm install
-3. Następnie stwórz bazę danych MySQL i plik z konfiguracją bazy .env. plik .env powinien zawierać:
+3. Następnie stwórz bazę danych MySQL i plik z konfiguracją bazy w folderze głównym `.env`. plik .env powinien zawierać:
+```env
   DB_HOST=localhost
   DB_USER=user
   DB_PASSWORD=haslo
   DB_NAME=nazwa
   PORT=xxxx
+```
 UWAGA podane dane są przykładowe, należy wpisać własne.
